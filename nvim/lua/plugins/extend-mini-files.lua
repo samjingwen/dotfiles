@@ -19,6 +19,19 @@ return {
             stderr = false,
           })
         end, { buffer = args.data.buf_id, desc = "Preview with Quick Look" })
+
+        vim.keymap.set("n", "gx", function()
+          local entry = require("mini.files").get_fs_entry()
+          if not entry then
+            vim.notify("Select a file or directory to open", vim.log.levels.WARN)
+            return
+          end
+
+          local _, err = vim.ui.open(entry.path)
+          if err then
+            vim.notify(err, vim.log.levels.ERROR)
+          end
+        end, { buffer = args.data.buf_id, desc = "Open with system app" })
       end,
     })
   end,
